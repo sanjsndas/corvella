@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About · Corvella Fernbrook Orchard</title>
+  <!-- unique typography: Playfair Display + Inter, fresh & premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base (same as main) ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f9f6f0;
+      font-family: 'Inter', sans-serif;
+      color: #1f2a1e;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    :root {
+      --green-dark: #1f3a2b;
+      --green-moss: #3b5e3b;
+      --terracotta: #b45f3b;
+      --terracotta-light: #d8a27a;
+      --cream: #f6efe6;
+      --sand: #e6dacb;
+      --text-dark: #1f2a1e;
+    }
+
+    a {
+      color: var(--green-moss);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    a:hover {
+      color: var(--terracotta);
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--green-dark);
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 2.2rem;
+      margin-top: 2.8rem;
+      margin-bottom: 1rem;
+      border-left: 6px solid var(--terracotta);
+      padding-left: 1.2rem;
+    }
+    h3 {
+      font-size: 1.6rem;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+      color: #2a4a2a;
+    }
+    h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      color: var(--green-moss);
+    }
+
+    p {
+      margin-bottom: 1.25rem;
+      font-weight: 400;
+      font-size: 1.05rem;
+    }
+
+    /* ----- header / navigation (same) ----- */
+    .site-header {
+      padding: 2rem 0 1.5rem;
+      border-bottom: 3px solid var(--sand);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--green-dark);
+    }
+    .brand span {
+      color: var(--terracotta);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .nav-links a {
+      color: var(--green-dark);
+    }
+    .nav-links a:hover {
+      color: var(--terracotta);
+    }
+
+    /* ----- about hero (content-first) ----- */
+    .about-hero {
+      padding: 2.5rem 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .about-hero-content {
+      flex: 2;
+      min-width: 280px;
+    }
+    .about-hero-content h1 {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+    .about-hero-content h1 small {
+      display: block;
+      font-size: 1.2rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      color: var(--terracotta);
+      letter-spacing: 0.02em;
+      margin-top: 0.25rem;
+    }
+    .about-hero-content p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      color: #2f3f2b;
+    }
+
+    .about-image {
+      flex: 0 0 260px;
+      border-radius: 40px 12px 40px 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+      background: var(--sand);
+      height: 200px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200"><rect width="400" height="200" fill="%23d8c8b0"/><circle cx="100" cy="70" r="30" fill="%233b5e3b"/><circle cx="230" cy="90" r="36" fill="%233b5e3b"/><circle cx="320" cy="50" r="22" fill="%233b5e3b"/><path d="M40 140 L360 140 L310 180 L90 180 Z" fill="%23b45f3b" opacity="0.3"/><path d="M80 150 L320 150 L280 170 L120 170 Z" fill="%23a0522d" opacity="0.2"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* card style (reuse) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 2rem;
+      margin: 1.5rem 0;
+    }
+
+    .card {
+      background: white;
+      border-radius: 28px 12px 28px 12px;
+      padding: 1.8rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+      border: 1px solid #ece4d9;
+      transition: 0.15s;
+    }
+    .card:hover {
+      border-color: var(--terracotta-light);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+    }
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+    .card p {
+      font-size: 0.98rem;
+      color: #364a30;
+    }
+    .card .meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--terracotta);
+      margin-top: 0.8rem;
+      font-weight: 500;
+    }
+
+    .card-guide {
+      background: var(--cream);
+      border-left: 8px solid var(--green-moss);
+      border-radius: 12px 28px 12px 28px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      margin: 3rem 0 1.5rem;
+      display: inline-block;
+      border-bottom: 4px solid var(--terracotta-light);
+      padding-bottom: 0.2rem;
+    }
+
+    /* timeline / values list */
+    .values-list {
+      list-style: none;
+      padding: 0;
+    }
+    .values-list li {
+      padding: 0.7rem 0 0.7rem 2.4rem;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="%23b45f3b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>') left center no-repeat;
+      background-size: 1.3rem;
+      margin-bottom: 0.1rem;
+      font-weight: 500;
+    }
+
+    .footer {
+      padding: 2.5rem 0 3rem;
+      border-top: 2px solid var(--sand);
+      margin-top: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      color: #3d4f39;
+    }
+    .footer a {
+      color: var(--green-moss);
+    }
+
+    @media (max-width: 700px) {
+      .about-hero { flex-direction: column; }
+      .about-image { width: 100%; height: 160px; flex: auto; }
+      h1 { font-size: 2.4rem; }
+      .site-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .nav-links { flex-wrap: wrap; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header (same as index) -->
+  <header class="site-header">
+    <div class="brand">Corvella<span>Fernbrook</span> Orchard</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="about.html" style="color: var(--terracotta);">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="terms.html">Terms Of Privacy</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="cookies.html">Cookies Policy</a>
+    </div>
+  </header>
+
+  <!-- ABOUT HERO -->
+  <section class="about-hero">
+    <div class="about-hero-content">
+      <h1>Rooted in place,<br>growing with purpose. <small>— the story behind Corvella Fernbrook</small></h1>
+      <p>Corvella Fernbrook Orchard is more than a garden — it’s a living laboratory. We are a small, independent team of horticulturists, ecologists, and permaculture designers who believe that good gardening is grounded in observation, patience, and deep respect for natural systems. Our work is guided by the rhythms of the land, not by trends.</p>
+      <p>Based in the rolling hills of zone 6b, we manage a diverse 12-acre property that includes heirloom orchards, no-till vegetable beds, a food forest, and a native pollinator sanctuary. We share what we learn through detailed articles, guides, and field notes — because we believe that knowledge should be shared freely, and that every gardener can become a steward of their own piece of earth.</p>
+    </div>
+    <div class="about-image" aria-label="aerial view of the orchard and gardens"></div>
+  </section>
+
+  <!-- MISSION & VALUES -->
+  <h2 class="section-title">Our mission & values</h2>
+  <div style="display: flex; flex-wrap: wrap; gap: 2.5rem; margin-bottom: 2rem;">
+    <div style="flex: 1.5; min-width: 260px;">
+      <p style="font-size:1.1rem;"><strong>We cultivate knowledge</strong> — not just plants. Our mission is to empower gardeners with the confidence and understanding to work with nature, not against it. We prioritize soil health, biodiversity, and resilient food systems over cosmetic perfection.</p>
+      <ul class="values-list">
+        <li><strong>Ecological integrity</strong> — we never recommend synthetic pesticides or fertilizers.</li>
+        <li><strong>Radical transparency</strong> — we share both our successes and our failures.</li>
+        <li><strong>Accessible expertise</strong> — we break down complex topics into actionable steps.</li>
+        <li><strong>Long-term thinking</strong> — we plan for decades, not just seasons.</li>
+      </ul>
+    </div>
+    <div style="flex: 1; min-width: 200px; background: var(--cream); border-radius: 40px 12px 40px 12px; padding: 1.8rem; border: 1px solid #d9cdbb;">
+      <h4 style="margin-top: 0;">Est. 2016</h4>
+      <p>Corvella Fernbrook began as a small family orchard and has grown into a trusted resource for gardeners across the globe. Our site receives over 150,000 visits each month.</p>
+      <div class="meta" style="margin-top: 0.8rem;">📈 100+ in-depth guides</div>
+    </div>
+  </div>
+
+  <!-- TEAM (cards) -->
+  <h2 class="section-title">Meet the team</h2>
+  <div class="card-grid">
+    <div class="card card-guide">
+      <h3>Dr. Elara Moss</h3>
+      <p><strong>Head of Soil Ecology</strong> · PhD in Plant-Soil Interactions. Elara leads our research on mycorrhizal networks, cover cropping, and carbon sequestration. She is the author of the <em>Living Soil Handbook</em>.</p>
+      <div class="meta">15 years experience</div>
+    </div>
+    <div class="card card-guide">
+      <h3>Finnian Grove</h3>
+      <p><strong>Orchard Manager & Grafting Specialist</strong> · Finnian oversees our 300+ fruit trees, from ancient apple varieties to experimental pear hybrids. He teaches grafting workshops across the region.</p>
+      <div class="meta">12 years · heirloom focus</div>
+    </div>
+    <div class="card card-guide">
+      <h3>Rhea Thorne</h3>
+      <p><strong>Permaculture Designer & Educator</strong> · Rhea designs our food forest and pollinator corridors. She holds a diploma in Ecological Design and leads our annual permaculture certification course.</p>
+      <div class="meta">8 years · temperate systems</div>
+    </div>
+    <div class="card card-guide">
+      <h3>Marlow Ash</h3>
+      <p><strong>Content Director & Vegetable Lead</strong> · Marlow translates complex science into clear, practical guides. He manages our trial beds and writes our weekly newsletter.</p>
+      <div class="meta">10 years · no-till advocate</div>
+    </div>
+  </div>
+
+  <!-- HISTORY & MILESTONES (table + visual) -->
+  <h2 class="section-title">Our journey</h2>
+  <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+    <div>
+      <table class="content-table" style="width:100%; border-collapse: collapse; font-size:0.95rem; background: white;">
+        <tr><th>Year</th><th>Milestone</th></tr>
+        <tr><td>2016</td><td>Purchased the 12-acre property; planted first 50 apple trees.</td></tr>
+        <tr><td>2018</td><td>Launched the Corvella Fernbrook blog; began soil regeneration trials.</td></tr>
+        <tr><td>2020</td><td>Established the food forest and native pollinator sanctuary.</td></tr>
+        <tr><td>2022</td><td>Published first online course: “Permaculture Orchard Design”.</td></tr>
+        <tr><td>2025</td><td>Reached 100+ in-depth articles; partnered with regional seed banks.</td></tr>
+      </table>
+    </div>
+    <div style="background: var(--sand); border-radius: 40px 12px 40px 12px; padding: 1.5rem; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" width="200" height="140"><rect width="200" height="140" fill="%23e6dacb"/><circle cx="60" cy="50" r="20" fill="%233b5e3b"/><circle cx="140" cy="80" r="28" fill="%233b5e3b"/><path d="M30 110 L170 110 L150 130 L50 130 Z" fill="%23b45f3b" opacity="0.3"/></svg>'); background-size: cover; background-position: center; min-height:120px;">
+      <p style="background: rgba(255,255,255,0.7); padding: 0.8rem; border-radius: 20px; backdrop-filter: blur(2px); font-weight: 500;">We’ve planted over 1,500 trees and shrubs since 2016.</p>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS / QUOTES (content rich) -->
+  <h2 class="section-title">What our community says</h2>
+  <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.8rem; margin: 1.5rem 0;">
+    <div style="background: white; border-radius: 28px 12px 28px 12px; padding: 1.5rem; border: 1px solid #ece4d9;">
+      <p style="font-style: italic; font-size: 1rem;">“Corvella Fernbrook transformed my understanding of soil. Their guides are the gold standard.”</p>
+      <div class="meta">— Maya, Vermont</div>
+    </div>
+    <div style="background: white; border-radius: 28px 12px 28px 12px; padding: 1.5rem; border: 1px solid #ece4d9;">
+      <p style="font-style: italic; font-size: 1rem;">“I’ve never seen such a practical, science-backed approach to permaculture. Truly inspiring.”</p>
+      <div class="meta">— James, UK</div>
+    </div>
+    <div style="background: white; border-radius: 28px 12px 28px 12px; padding: 1.5rem; border: 1px solid #ece4d9;">
+      <p style="font-style: italic; font-size: 1rem;">“The grafting tutorials helped me revive a 100-year-old apple tree. Grateful for this resource.”</p>
+      <div class="meta">— Lin, Oregon</div>
+    </div>
+  </div>
+
+  <!-- NEWSLETTER (same as index) -->
+  <div class="newsletter" style="background: var(--green-dark); color: white; padding: 3rem 2.5rem; border-radius: 60px 12px 60px 12px; margin: 3rem 0;">
+    <h2 style="color: white; border-left-color: var(--terracotta-light); margin-top:0;">Weekly orchard notes</h2>
+    <p style="color: #d4dec8;">Get our deep-dive articles, seasonal checklists, and exclusive mini-guides. No fluff, just actionable gardening wisdom.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+      <input type="email" placeholder="gardener@example.com" aria-label="email" style="padding: 0.9rem 1.2rem; border: none; border-radius: 40px; font-size: 1rem; width: 260px; max-width:100%; background: #f3efe8;">
+      <button style="background: var(--terracotta); border: none; padding: 0.9rem 2rem; border-radius: 40px; font-weight: 600; color: white; font-size: 1rem; cursor: pointer; transition: 0.1s;">Subscribe</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div>© 2026 Corvella Fernbrook Orchard · crafted with care</div>
+    <div>
+      <a href="about.html">About</a> · <a href="contact.html">Contact</a> · <a href="privacy.html">Privacy</a> · <a href="#">RSS</a>
+    </div>
+  </footer>
+
+</div> <!-- container -->
+</body>
+</html>

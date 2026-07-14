@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact · Corvella Fernbrook Orchard</title>
+  <!-- typography: Playfair Display + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base (same as original) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #f9f6f0;
+      font-family: 'Inter', sans-serif;
+      color: #1f2a1e;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    :root {
+      --green-dark: #1f3a2b;
+      --green-moss: #3b5e3b;
+      --terracotta: #b45f3b;
+      --terracotta-light: #d8a27a;
+      --cream: #f6efe6;
+      --sand: #e6dacb;
+      --text-dark: #1f2a1e;
+    }
+
+    a {
+      color: var(--green-moss);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    a:hover { color: var(--terracotta); }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--green-dark);
+    }
+
+    h1 { font-size: 3.2rem; font-weight: 700; }
+    h2 {
+      font-size: 2.2rem;
+      margin-top: 2.8rem;
+      margin-bottom: 1rem;
+      border-left: 6px solid var(--terracotta);
+      padding-left: 1.2rem;
+    }
+    h3 {
+      font-size: 1.6rem;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+      color: #2a4a2a;
+    }
+    h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      color: var(--green-moss);
+    }
+
+    p { margin-bottom: 1.25rem; font-weight: 400; font-size: 1.05rem; }
+
+    /* ----- header (exactly as original) ----- */
+    .site-header {
+      padding: 2rem 0 1.5rem;
+      border-bottom: 3px solid var(--sand);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--green-dark);
+    }
+    .brand span {
+      color: var(--terracotta);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .nav-links a {
+      color: var(--green-dark);
+    }
+    .nav-links a:hover {
+      color: var(--terracotta);
+    }
+    .nav-links li { list-style: none; }
+
+    /* ----- contact hero (content-first, minimal) ----- */
+    .contact-hero {
+      padding: 3rem 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: flex-start;
+    }
+
+    .contact-hero-content {
+      flex: 2;
+      min-width: 280px;
+    }
+    .contact-hero-content h1 {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+    .contact-hero-content h1 small {
+      display: block;
+      font-size: 1.2rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      color: var(--terracotta);
+      letter-spacing: 0.02em;
+      margin-top: 0.25rem;
+    }
+    .contact-hero-content p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      color: #2f3f2b;
+    }
+
+    .contact-illustration {
+      flex: 0 0 240px;
+      border-radius: 40px 12px 40px 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+      background: var(--sand);
+      height: 180px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200"><rect width="400" height="200" fill="%23d8c8b0"/><circle cx="110" cy="80" r="30" fill="%233b5e3b"/><circle cx="280" cy="70" r="26" fill="%233b5e3b"/><path d="M70 140 L330 140 L290 180 L110 180 Z" fill="%23b45f3b" opacity="0.3"/><path d="M140 100 L220 100 L200 130 L160 130 Z" fill="%23a0522d" opacity="0.2"/><rect x="180" y="40" width="30" height="18" fill="%23b45f3b" rx="6" opacity="0.4"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* ----- contact methods (cards) ----- */
+    .contact-methods {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+      margin: 2rem 0 2.5rem;
+    }
+
+    .method-card {
+      background: white;
+      border-radius: 28px 12px 28px 12px;
+      padding: 2rem 1.8rem;
+      border: 1px solid #ece4d9;
+      transition: 0.15s;
+    }
+    .method-card:hover {
+      border-color: var(--terracotta-light);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+    }
+    .method-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+      color: var(--green-dark);
+    }
+    .method-card .detail {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--green-moss);
+    }
+    .method-card p {
+      font-size: 0.98rem;
+      color: #364a30;
+      margin-bottom: 0.5rem;
+    }
+    .method-card .meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--terracotta);
+      font-weight: 500;
+    }
+
+    /* ----- contact form (unique, minimal) ----- */
+    .form-section {
+      background: var(--cream);
+      border-radius: 40px 12px 40px 12px;
+      padding: 2.5rem 2.5rem 2.8rem;
+      margin: 2.5rem 0;
+      border: 1px solid #ddd0be;
+    }
+
+    .form-section h2 {
+      margin-top: 0;
+      border-left-color: var(--green-moss);
+    }
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 2rem;
+      margin-top: 1.5rem;
+    }
+    .contact-form .full-width {
+      grid-column: 1 / -1;
+    }
+    .contact-form label {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--green-dark);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .contact-form input,
+    .contact-form textarea,
+    .contact-form select {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #d2c5b2;
+      border-radius: 30px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      background: white;
+      transition: 0.1s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus,
+    .contact-form select:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(180, 95, 59, 0.1);
+    }
+    .contact-form textarea {
+      border-radius: 24px;
+      resize: vertical;
+      min-height: 120px;
+    }
+    .contact-form button {
+      background: var(--green-dark);
+      border: none;
+      padding: 0.9rem 2.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.15s;
+      width: auto;
+      justify-self: start;
+      font-family: 'Inter', sans-serif;
+    }
+    .contact-form button:hover {
+      background: var(--terracotta);
+    }
+
+    /* ----- social / connect (inline) ----- */
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem 3rem;
+      margin: 1.5rem 0 2rem;
+      padding: 1.2rem 0;
+      border-top: 2px solid var(--sand);
+      border-bottom: 2px solid var(--sand);
+    }
+    .social-links a {
+      font-weight: 500;
+      font-size: 1.05rem;
+      color: var(--green-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .social-links a:hover {
+      color: var(--terracotta);
+    }
+
+    /* ----- FAQ (short) ----- */
+    .faq-item {
+      border-bottom: 1px solid #ddd0be;
+      padding: 1.4rem 0;
+    }
+    .faq-item strong {
+      display: block;
+      font-size: 1.2rem;
+      font-family: 'Playfair Display', serif;
+      color: var(--green-dark);
+    }
+    .faq-item p {
+      margin-top: 0.4rem;
+      margin-bottom: 0;
+    }
+
+    /* footer */
+    .footer {
+      padding: 2.5rem 0 3rem;
+      border-top: 2px solid var(--sand);
+      margin-top: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      color: #3d4f39;
+    }
+    .footer a { color: var(--green-moss); }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .contact-hero { flex-direction: column; }
+      .contact-illustration { width: 100%; height: 140px; flex: auto; }
+      h1 { font-size: 2.4rem; }
+      .site-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .nav-links { flex-wrap: wrap; gap: 1rem; }
+      .contact-form { grid-template-columns: 1fr; }
+      .contact-form .full-width { grid-column: 1; }
+      .contact-form button { width: 100%; justify-self: stretch; }
+      .form-section { padding: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header (exactly as original) -->
+  <header class="site-header">
+    <div class="brand">Corvella<span>Fernbrook</span> Orchard</div>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+    </div>
+  </header>
+
+  <!-- CONTACT HERO (content-first) -->
+  <section class="contact-hero">
+    <div class="contact-hero-content">
+      <h1>Let’s grow together.<br /><small>— reach out to our gardening team</small></h1>
+      <p>We welcome questions, story ideas, and collaboration from fellow gardeners, researchers, and orchardists. Whether you need advice on a specific soil issue, want to share your own experience, or simply say hello — we’d love to hear from you.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1.2rem;">
+        <span style="background: var(--cream); padding: 0.3rem 1.2rem; border-radius: 40px; font-size:0.9rem; border:1px solid #d2c5b2;">📬 response within 48h</span>
+        <span style="background: var(--cream); padding: 0.3rem 1.2rem; border-radius: 40px; font-size:0.9rem; border:1px solid #d2c5b2;">🌱 expert advice</span>
+      </div>
+    </div>
+    <div class="contact-illustration" aria-label="garden envelope illustration"></div>
+  </section>
+
+  <!-- DIRECT CONTACT METHODS (cards) -->
+  <div class="contact-methods">
+    <div class="method-card">
+      <h3>📧 Email</h3>
+      <p class="detail">orchard@corvellaferngrove.com</p>
+      <p>For general inquiries, article pitches, or specific gardening questions. We aim to reply within 48 hours.</p>
+      <div class="meta">preferred contact</div>
+    </div>
+    <div class="method-card">
+      <h3>📞 Phone</h3>
+      <p class="detail">+1 (555) 237‑8226</p>
+      <p>Mon–Fri, 10am–4pm EST. For urgent orchard matters or media requests.</p>
+      <div class="meta">voice / text</div>
+    </div>
+    <div class="method-card">
+      <h3>📍 Mail</h3>
+      <p class="detail">Fernbrook Station, PO Box 42</p>
+      <p>Corvella, NY 12983 — for seeds, samples, or letters. We answer all correspondence.</p>
+      <div class="meta">physical address</div>
+    </div>
+  </div>
+
+  <!-- SOCIAL / COMMUNITY -->
+  <div class="social-links">
+    <a href="#">🌿 Instagram</a>
+    <a href="#">🐦 Twitter / X</a>
+    <a href="#">📺 YouTube</a>
+    <a href="#">📖 Substack</a>
+    <a href="#">🍅 GardenForum</a>
+  </div>
+
+  <!-- CONTACT FORM (unique, content-rich) -->
+  <div class="form-section">
+    <h2>Send a message</h2>
+    <p style="max-width:700px;">Fill in the form below and we’ll get back to you with thoughtful, practical answers. All fields are optional except your email if you’d like a reply.</p>
+    <form class="contact-form" action="#" method="post">
+      <div>
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" placeholder="e.g. Alice Greenwood" />
+      </div>
+      <div>
+        <label for="email">Email address</label>
+        <input type="email" id="email" name="email" placeholder="gardener@example.com" required />
+      </div>
+      <div class="full-width">
+        <label for="subject">Subject</label>
+        <select id="subject" name="subject">
+          <option value="">— Choose a topic —</option>
+          <option>Gardening advice</option>
+          <option>Soil & compost</option>
+          <option>Orchard design</option>
+          <option>Heirloom seeds</option>
+          <option>Workshop / event</option>
+          <option>Media / press</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="full-width">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Tell us about your garden, your question, or your idea…"></textarea>
+      </div>
+      <div class="full-width" style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+        <button type="submit">Send message</button>
+        <span style="font-size:0.9rem; color:#4d5f47;">🌱 We reply within 48 hours, often sooner.</span>
+      </div>
+    </form>
+  </div>
+
+  <!-- FREQUENTLY ASKED (contact-related) -->
+  <h2 class="section-title">Before you write — quick answers</h2>
+  <div class="faq-item"><strong>Do you offer garden consulting?</strong><p>Yes — we provide remote and on-site consulting for orchards, vegetable gardens, and permaculture projects. Reach out via the form and we’ll share details.</p></div>
+  <div class="faq-item"><strong>Can I send plant samples for diagnosis?</strong><p>Absolutely. We can help identify pests, diseases, or nutrient issues. Please include photos and a brief history.</p></div>
+  <div class="faq-item"><strong>Are you accepting guest articles?</strong><p>We welcome contributions from experienced gardeners. Send a pitch with your idea and relevant experience.</p></div>
+
+  <!-- FOOTER (matching) -->
+  <footer class="footer">
+    <div>© 2026 Corvella Fernbrook Orchard · crafted with care</div>
+    <div>
+      <a href="#">About</a> · <a href="#">Contact</a> · <a href="#">Privacy</a> · <a href="#">RSS</a>
+    </div>
+  </footer>
+
+</div> <!-- container -->
+</body>
+</html>

@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corvella Fernbrook Orchard · gardening authority</title>
+  <!-- unique typography: Playfair Display + Inter, fresh & premium -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    /* ----- reset & base ----- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f9f6f0;  /* warm off-white, different from typical grey */
+      font-family: 'Inter', sans-serif;
+      color: #1f2a1e;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    /* ----- unique color palette: mossy green + terracotta + cream ----- */
+    :root {
+      --green-dark: #1f3a2b;
+      --green-moss: #3b5e3b;
+      --terracotta: #b45f3b;
+      --terracotta-light: #d8a27a;
+      --cream: #f6efe6;
+      --sand: #e6dacb;
+      --text-dark: #1f2a1e;
+    }
+
+    a {
+      color: var(--green-moss);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    a:hover {
+      color: var(--terracotta);
+    }
+
+    /* ----- typography (unique spacing & scale) ----- */
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--green-dark);
+    }
+
+    h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 2.2rem;
+      margin-top: 2.8rem;
+      margin-bottom: 1rem;
+      border-left: 6px solid var(--terracotta);
+      padding-left: 1.2rem;
+    }
+    h3 {
+      font-size: 1.6rem;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+      color: #2a4a2a;
+    }
+    h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      color: var(--green-moss);
+    }
+
+    p {
+      margin-bottom: 1.25rem;
+      font-weight: 400;
+      font-size: 1.05rem;
+    }
+
+    /* ----- header / navigation (unique) ----- */
+    .site-header {
+      padding: 2rem 0 1.5rem;
+      border-bottom: 3px solid var(--sand);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--green-dark);
+    }
+    .brand span {
+      color: var(--terracotta);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .nav-links a {
+      color: var(--green-dark);
+    }
+    .nav-links a:hover {
+      color: var(--terracotta);
+    }
+
+    /* ----- hero (content-first, minimal image) ----- */
+    .hero {
+      padding: 3.5rem 0 2.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: flex-start;
+    }
+
+    .hero-content {
+      flex: 2;
+      min-width: 300px;
+    }
+    .hero-content h1 {
+      font-size: 3.6rem;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .hero-content h1 small {
+      display: block;
+      font-size: 1.2rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      color: var(--terracotta);
+      letter-spacing: 0.02em;
+      margin-top: 0.25rem;
+    }
+    .hero-content p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      color: #2f3f2b;
+    }
+
+    .hero-image {
+      flex: 0 0 280px;
+      border-radius: 40px 12px 40px 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+      background: var(--sand);
+      height: 200px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200"><rect width="400" height="200" fill="%23d8c8b0"/><circle cx="120" cy="70" r="28" fill="%233b5e3b"/><circle cx="200" cy="100" r="34" fill="%233b5e3b"/><circle cx="290" cy="60" r="24" fill="%233b5e3b"/><path d="M60 140 L340 140 L300 180 L100 180 Z" fill="%23b45f3b" opacity="0.4"/><path d="M90 150 L310 150 L280 170 L120 170 Z" fill="%23a0522d" opacity="0.2"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+    .hero-image img { display: none; } /* decorative SVG as placeholder */
+
+    /* featured topics pills */
+    .featured-topics {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem 1.2rem;
+      margin-top: 1.5rem;
+    }
+    .featured-topics span {
+      background: var(--cream);
+      padding: 0.4rem 1.2rem;
+      border-radius: 40px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--green-dark);
+      border: 1px solid #d2c5b2;
+    }
+
+    /* ----- section headers (unique) ----- */
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      margin: 3rem 0 1.5rem;
+      display: inline-block;
+      border-bottom: 4px solid var(--terracotta-light);
+      padding-bottom: 0.2rem;
+    }
+
+    /* card grid (content-first, minimal visuals) */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem 2rem;
+      margin: 1.5rem 0;
+    }
+
+    .card {
+      background: white;
+      border-radius: 28px 12px 28px 12px;
+      padding: 1.8rem 1.8rem 2rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.02);
+      transition: all 0.15s;
+      border: 1px solid #ece4d9;
+    }
+    .card:hover {
+      border-color: var(--terracotta-light);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+    }
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-top: 0;
+      margin-bottom: 0.5rem;
+      font-weight: 600;
+      color: var(--green-dark);
+    }
+    .card h3 a {
+      color: var(--green-dark);
+    }
+    .card h3 a:hover {
+      color: var(--terracotta);
+    }
+    .card p {
+      font-size: 0.98rem;
+      color: #364a30;
+    }
+    .card .meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--terracotta);
+      margin-top: 0.8rem;
+      font-weight: 500;
+    }
+
+    /* unique card variation for guides */
+    .card-guide {
+      background: var(--cream);
+      border-left: 8px solid var(--green-moss);
+      border-radius: 12px 28px 12px 28px;
+    }
+
+    /* ----- tables & lists (content rich) ----- */
+    .content-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      font-size: 0.98rem;
+    }
+    .content-table th {
+      background: var(--green-dark);
+      color: white;
+      padding: 0.8rem 1rem;
+      text-align: left;
+      font-weight: 500;
+    }
+    .content-table td, .content-table th {
+      border: 1px solid #d9d0c0;
+      padding: 0.7rem 1rem;
+    }
+    .content-table tr:nth-child(even) {
+      background: #faf6ef;
+    }
+
+    .checklist {
+      list-style: none;
+      padding-left: 0;
+    }
+    .checklist li {
+      padding: 0.4rem 0 0.4rem 2.2rem;
+      background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="%23b45f3b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>') left center no-repeat;
+      background-size: 1.2rem;
+      margin-bottom: 0.2rem;
+    }
+
+    /* faq (schema ready) */
+    .faq-item {
+      border-bottom: 1px solid #ddd0be;
+      padding: 1.4rem 0;
+    }
+    .faq-item strong {
+      display: block;
+      font-size: 1.2rem;
+      font-family: 'Playfair Display', serif;
+      color: var(--green-dark);
+    }
+    .faq-item p {
+      margin-top: 0.5rem;
+      margin-bottom: 0;
+    }
+
+    /* newsletter (simple) */
+    .newsletter {
+      background: var(--green-dark);
+      color: white;
+      padding: 3rem 2.5rem;
+      border-radius: 60px 12px 60px 12px;
+      margin: 3rem 0;
+    }
+    .newsletter h2 {
+      color: white;
+      border-left-color: var(--terracotta-light);
+      margin-top: 0;
+    }
+    .newsletter p {
+      color: #d4dec8;
+    }
+    .newsletter input {
+      padding: 0.9rem 1.2rem;
+      border: none;
+      border-radius: 40px;
+      font-size: 1rem;
+      width: 260px;
+      max-width: 100%;
+      background: #f3efe8;
+    }
+    .newsletter button {
+      background: var(--terracotta);
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      font-size: 1rem;
+      margin-left: 0.5rem;
+      cursor: pointer;
+      transition: 0.1s;
+    }
+    .newsletter button:hover {
+      background: #9f4e2a;
+    }
+
+    /* footer */
+    .footer {
+      padding: 2.5rem 0 3rem;
+      border-top: 2px solid var(--sand);
+      margin-top: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      color: #3d4f39;
+    }
+    .footer a {
+      color: var(--green-moss);
+    }
+
+    /* responsive */
+    @media (max-width: 700px) {
+      .hero { flex-direction: column; }
+      .hero-image { width: 100%; height: 160px; flex: auto; }
+      h1 { font-size: 2.4rem; }
+      .site-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .nav-links { flex-wrap: wrap; gap: 1rem; }
+      .newsletter input { width: 100%; margin-bottom: 0.5rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header -->
+  <header class="site-header">
+    <div class="brand">Corvella<span>Fernbrook</span> Orchard</div>
+    <div class="nav-links">
+     <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="terms.html">Terms Of Privacy</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+					<li><a href="cookies.html">Cookies Policy</a></li>
+    </div>
+  </header>
+
+  <!-- HERO (content-rich) -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Rooted in wisdom,<br>cultivated with care. <small>— gardening for the curious & committed</small></h1>
+      <p>Corvella Fernbrook Orchard is an independent gardening authority. We dig deep into soil science, permaculture design, heirloom varieties, and seasonal rhythms. Our work is crafted for gardeners who seek knowledge, not quick fixes. Join thousands of readers who trust our field-tested insights.</p>
+      <div class="featured-topics">
+        <span>🌱 Soil health</span>
+        <span>🌿 Perennial food forests</span>
+        <span>🍅 Heirloom tomatoes</span>
+        <span>🐝 Pollinator sanctuaries</span>
+        <span>🌾 No-till farming</span>
+      </div>
+    </div>
+    <div class="hero-image" aria-label="aerial garden view illustration"></div>
+  </section>
+
+  <!-- FEATURED ARTICLES (3 cards) -->
+  <h2 class="section-title">Featured articles</h2>
+  <div class="card-grid">
+    <div class="card"><h3><a href="#">The art of green manure: cover crops that transform clay</a></h3><p>Deep-rooted daikon radish, crimson clover, and winter rye — how to break compaction and add organic matter without tilling.</p><div class="meta">8 min read · soil</div></div>
+    <div class="card"><h3><a href="#">Permaculture edge: designing polycultures for small orchards</a></h3><p>Layer fruit trees, berry shrubs, and nitrogen-fixing herbs. A case study from our 3-acre trial plot in zone 6b.</p><div class="meta">12 min read · design</div></div>
+    <div class="card"><h3><a href="#">Tomato flavor chemistry: why heirlooms taste better</a></h3><p>Volatile compounds, sugar/acid balance, and the role of soil biology. Plus a side-by-side comparison of 5 classic varieties.</p><div class="meta">10 min read · edibles</div></div>
+  </div>
+
+  <!-- BEGINNER GUIDES & EXPERT RESOURCES (two columns) -->
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 2rem 0;">
+    <div>
+      <h2 class="section-title" style="margin-top:0;">Beginner guides</h2>
+      <div class="card card-guide"><h3><a href="#">Start a vegetable garden from scratch</a></h3><p>Site selection, raised beds vs. in-ground, soil prep, and planting calendar — a step-by-step blueprint.</p><div class="meta">6-part series</div></div>
+      <div class="card card-guide"><h3><a href="#">Composting for the impatient</a></h3><p>Hot composting, vermicomposting, and how to get dark crumbly humus in 6 weeks.</p><div class="meta">5 min read</div></div>
+    </div>
+    <div>
+      <h2 class="section-title" style="margin-top:0;">Expert resources</h2>
+      <div class="card"><h3><a href="#">Mycorrhizal networks: the hidden trade</a></h3><p>How fungi connect plants and boost nutrient uptake. Practical inoculation strategies.</p><div class="meta">advanced · 14 min</div></div>
+      <div class="card"><h3><a href="#">Grafting techniques for fruit trees</a></h3><p>Whip-and-tongue, cleft graft, bark graft — with illustrations and timing tips.</p><div class="meta">reference</div></div>
+    </div>
+  </div>
+
+  <!-- POPULAR CATEGORIES + TRENDING TOPICS (inline) -->
+  <div style="display: flex; flex-wrap: wrap; gap: 2.5rem; justify-content: space-between; margin: 1.5rem 0 2.5rem;">
+    <div><h3 style="font-family:'Playfair Display'; font-size:1.6rem;">Popular categories</h3>
+      <ul style="list-style: none; padding:0; font-weight:500;"><li>🌿 <a href="#">Soil & Fertility</a> (24)</li><li>🍎 <a href="#">Orchard & Tree Care</a> (18)</li><li>🌱 <a href="#">Vegetable Growing</a> (31)</li><li>🐞 <a href="#">Pest Management</a> (12)</li></ul>
+    </div>
+    <div><h3 style="font-family:'Playfair Display'; font-size:1.6rem;">Trending topics</h3>
+      <ul style="list-style: none; padding:0; font-weight:500;"><li>🔥 <a href="#">No-till raised beds</a></li><li>🔥 <a href="#">Seed starting 101</a></li><li>🔥 <a href="#">Native pollinator plants</a></li><li>🔥 <a href="#">Garden planning with AI</a></li></ul>
+    </div>
+    <!-- category image (optional infographic style) -->
+    <div style="background: var(--sand); border-radius: 40px 12px 40px 12px; padding: 1.5rem 2rem; flex:0 0 180px; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 140" width="200" height="140"><rect width="200" height="140" fill="%23e6dacb"/><circle cx="60" cy="50" r="20" fill="%233b5e3b"/><circle cx="140" cy="80" r="28" fill="%233b5e3b"/><path d="M30 110 L170 110 L150 130 L50 130 Z" fill="%23b45f3b" opacity="0.3"/></svg>'); background-size: cover; background-position: center; min-height:80px;"></div>
+  </div>
+
+  <!-- LATEST ARTICLES (grid 4) -->
+  <h2 class="section-title">Latest articles</h2>
+  <div class="card-grid">
+    <div class="card"><h3><a href="#">Winter sowing: hardy annuals in milk jugs</a></h3><p>A low-cost method to start perennials and cold-tolerant veggies. Zone 5+ success.</p><div class="meta">Jan 2026</div></div>
+    <div class="card"><h3><a href="#">Understanding CEC: cation exchange capacity explained</a></h3><p>How clay, organic matter, and pH affect nutrient holding — and how to improve it.</p><div class="meta">Jan 2026</div></div>
+    <div class="card"><h3><a href="#">Building a hugelkultur bed: step-by-step</a></h3><p>Logs, branches, compost, and topsoil — water-retentive mounds that thrive.</p><div class="meta">Dec 2025</div></div>
+    <div class="card"><h3><a href="#">Seed saving for the home gardener</a></h3><p>Isolation distances, fermentation, and storage for tomatoes, beans, and lettuce.</p><div class="meta">Dec 2025</div></div>
+  </div>
+
+  <!-- IN-DEPTH TUTORIALS (featured with table) -->
+  <h2 class="section-title">In-depth tutorials</h2>
+  <div style="display:flex; flex-wrap:wrap; gap:1.5rem;">
+    <div style="flex:1; min-width:240px;">
+      <div class="card" style="background:#f3ede4;"><h3><a href="#">Building a drip irrigation system</a></h3><p>Design, parts, and installation for raised beds and row crops. Includes pressure calculator.</p><div class="meta">6-part · free</div></div>
+    </div>
+    <div style="flex:1; min-width:240px;">
+      <div class="card" style="background:#f3ede4;"><h3><a href="#">Pruning young apple trees for structure</a></h3><p>Central leader vs. open center — training for health and productivity.</p><div class="meta">video + diagrams</div></div>
+    </div>
+    <div style="flex:1; min-width:240px;">
+      <div class="card" style="background:#f3ede4;"><h3><a href="#">Soil food web: microscopy lab</a></h3><p>Identify bacteria, fungi, and nematodes. Improve your soil biology with simple tests.</p><div class="meta">advanced</div></div>
+    </div>
+  </div>
+
+  <!-- RESOURCE HUB (checklist + table) -->
+  <h2 class="section-title">Resource hub</h2>
+  <div style="display:grid; grid-template-columns:1fr 2fr; gap:2rem; margin-bottom:2rem;">
+    <div>
+      <h4>Essential tools checklist</h4>
+      <ul class="checklist"><li>Soil thermometer</li><li>Broadfork</li><li>Compost aerator</li><li>Pruning shears (felco)</li><li>Seedling heat mat</li></ul>
+    </div>
+    <div>
+      <table class="content-table">
+        <tr><th>Topic</th><th>Guide</th><th>Level</th></tr>
+        <tr><td>Soil testing</td><td>DIY lab vs. extension</td><td>intermediate</td></tr>
+        <tr><td>Companion planting</td><td>Three sisters + herbs</td><td>beginner</td></tr>
+        <tr><td>Orchard spraying</td><td>Organic options</td><td>advanced</td></tr>
+        <tr><td>Water conservation</td><td>Mulching + ollas</td><td>all</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- FAQ (structured for schema) -->
+  <h2 class="section-title">Frequently asked questions</h2>
+  <div class="faq-item"><strong>What is the best soil mix for raised beds?</strong><p>A 40% compost, 30% topsoil, 20% peat/coir, 10% perlite blend works widely. Adjust for drainage.</p></div>
+  <div class="faq-item"><strong>How often should I water my orchard?</strong><p>Deep watering every 7–10 days in dry spells, depending on soil type. Mulch to retain moisture.</p></div>
+  <div class="faq-item"><strong>Are coffee grounds good for gardens?</strong><p>Yes — they add nitrogen and organic matter, but use in moderation (pH impact is minimal).</p></div>
+  <div class="faq-item"><strong>When to prune grapevines?</strong><p>Late winter while dormant; avoid spring pruning to prevent bleeding.</p></div>
+
+  <!-- NEWSLETTER -->
+  <div class="newsletter">
+    <h2>Weekly orchard notes</h2>
+    <p>Get our deep-dive articles, seasonal checklists, and exclusive mini-guides. No fluff, just actionable gardening wisdom.</p>
+    <div style="display:flex; flex-wrap:wrap; gap:0.5rem;">
+      <input type="email" placeholder="gardener@example.com" aria-label="email">
+      <button>Subscribe</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div>© 2026 Corvella Fernbrook Orchard · crafted with care</div>
+    <div>
+      <a href="#">About</a> · <a href="#">Contact</a> · <a href="#">Privacy</a> · <a href="#">RSS</a>
+    </div>
+  </footer>
+
+</div> <!-- container -->
+</body>
+</html>

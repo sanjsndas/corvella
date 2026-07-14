@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cookies · Corvella Fernbrook Orchard</title>
+  <!-- typography: Playfair Display + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+  <style>
+    /* ----- reset & base (same as original) ----- */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #f9f6f0;
+      font-family: 'Inter', sans-serif;
+      color: #1f2a1e;
+      line-height: 1.7;
+      padding: 0 1.5rem;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    :root {
+      --green-dark: #1f3a2b;
+      --green-moss: #3b5e3b;
+      --terracotta: #b45f3b;
+      --terracotta-light: #d8a27a;
+      --cream: #f6efe6;
+      --sand: #e6dacb;
+      --text-dark: #1f2a1e;
+    }
+
+    a {
+      color: var(--green-moss);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+    a:hover { color: var(--terracotta); }
+
+    h1, h2, h3, h4 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      color: var(--green-dark);
+    }
+
+    h1 { font-size: 3.2rem; font-weight: 700; }
+    h2 {
+      font-size: 2.2rem;
+      margin-top: 2.8rem;
+      margin-bottom: 1rem;
+      border-left: 6px solid var(--terracotta);
+      padding-left: 1.2rem;
+    }
+    h3 {
+      font-size: 1.6rem;
+      margin-top: 2rem;
+      margin-bottom: 0.75rem;
+      font-weight: 600;
+      color: #2a4a2a;
+    }
+    h4 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-top: 1.5rem;
+      color: var(--green-moss);
+    }
+
+    p { margin-bottom: 1.25rem; font-weight: 400; font-size: 1.05rem; }
+
+    /* ----- header (exactly as original) ----- */
+    .site-header {
+      padding: 2rem 0 1.5rem;
+      border-bottom: 3px solid var(--sand);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--green-dark);
+    }
+    .brand span {
+      color: var(--terracotta);
+      font-style: italic;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      font-weight: 500;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .nav-links a {
+      color: var(--green-dark);
+    }
+    .nav-links a:hover {
+      color: var(--terracotta);
+    }
+    .nav-links li { list-style: none; }
+
+    /* ----- cookie hero (content-first, minimal) ----- */
+    .cookie-hero {
+      padding: 3rem 0 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2.5rem;
+      align-items: flex-start;
+    }
+
+    .cookie-hero-content {
+      flex: 2;
+      min-width: 280px;
+    }
+    .cookie-hero-content h1 {
+      font-size: 3.4rem;
+      line-height: 1.1;
+      margin-bottom: 0.75rem;
+    }
+    .cookie-hero-content h1 small {
+      display: block;
+      font-size: 1.2rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 300;
+      color: var(--terracotta);
+      letter-spacing: 0.02em;
+      margin-top: 0.25rem;
+    }
+    .cookie-hero-content p {
+      font-size: 1.2rem;
+      max-width: 700px;
+      color: #2f3f2b;
+    }
+
+    .cookie-illustration {
+      flex: 0 0 240px;
+      border-radius: 40px 12px 40px 12px;
+      overflow: hidden;
+      box-shadow: 0 20px 30px -12px rgba(0,0,0,0.08);
+      background: var(--sand);
+      height: 180px;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200"><rect width="400" height="200" fill="%23d8c8b0"/><circle cx="120" cy="80" r="32" fill="%23b45f3b" opacity="0.6"/><circle cx="270" cy="75" r="28" fill="%233b5e3b" opacity="0.5"/><path d="M80 140 L320 140 L290 180 L110 180 Z" fill="%23a0522d" opacity="0.2"/><circle cx="200" cy="110" r="22" fill="%23b45f3b" opacity="0.25"/><rect x="170" y="40" width="34" height="20" fill="%23b45f3b" rx="8" opacity="0.3"/></svg>');
+      background-size: cover;
+      background-position: center;
+    }
+
+    /* ----- cookie policy cards (like contact methods) ----- */
+    .cookie-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+      margin: 2rem 0 2.5rem;
+    }
+
+    .cookie-card {
+      background: white;
+      border-radius: 28px 12px 28px 12px;
+      padding: 2rem 1.8rem;
+      border: 1px solid #ece4d9;
+      transition: 0.15s;
+    }
+    .cookie-card:hover {
+      border-color: var(--terracotta-light);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.04);
+    }
+    .cookie-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      margin-top: 0;
+      margin-bottom: 0.4rem;
+      color: var(--green-dark);
+    }
+    .cookie-card .detail {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--green-moss);
+    }
+    .cookie-card p {
+      font-size: 0.98rem;
+      color: #364a30;
+      margin-bottom: 0.5rem;
+    }
+    .cookie-card .meta {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--terracotta);
+      font-weight: 500;
+    }
+
+    /* ----- cookie preference section (form-like) ----- */
+    .preference-section {
+      background: var(--cream);
+      border-radius: 40px 12px 40px 12px;
+      padding: 2.5rem 2.5rem 2.8rem;
+      margin: 2.5rem 0;
+      border: 1px solid #ddd0be;
+    }
+
+    .preference-section h2 {
+      margin-top: 0;
+      border-left-color: var(--green-moss);
+    }
+
+    .preference-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem 2rem;
+      margin-top: 1.5rem;
+    }
+    .preference-grid .full-width {
+      grid-column: 1 / -1;
+    }
+    .preference-grid label {
+      font-weight: 500;
+      font-size: 0.95rem;
+      color: var(--green-dark);
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+    .preference-grid select,
+    .preference-grid input {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #d2c5b2;
+      border-radius: 30px;
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      background: white;
+      transition: 0.1s;
+    }
+    .preference-grid select:focus,
+    .preference-grid input:focus {
+      outline: none;
+      border-color: var(--terracotta);
+      box-shadow: 0 0 0 3px rgba(180, 95, 59, 0.1);
+    }
+    .preference-grid button {
+      background: var(--green-dark);
+      border: none;
+      padding: 0.9rem 2.5rem;
+      border-radius: 40px;
+      font-weight: 600;
+      color: white;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.15s;
+      width: auto;
+      justify-self: start;
+      font-family: 'Inter', sans-serif;
+    }
+    .preference-grid button:hover {
+      background: var(--terracotta);
+    }
+
+    /* ----- cookie table / detailed list (clean) ----- */
+    .cookie-table-wrap {
+      overflow-x: auto;
+      margin: 2rem 0 1.5rem;
+      border-radius: 28px 12px 28px 12px;
+      border: 1px solid #ddd0be;
+      background: white;
+    }
+    .cookie-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+    }
+    .cookie-table th {
+      text-align: left;
+      padding: 1rem 1.2rem;
+      background: var(--cream);
+      font-weight: 600;
+      color: var(--green-dark);
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+    }
+    .cookie-table td {
+      padding: 0.9rem 1.2rem;
+      border-top: 1px solid #ece4d9;
+      vertical-align: top;
+    }
+    .cookie-table tr:hover {
+      background: #fcf9f4;
+    }
+
+    /* ----- social / connect (inline) ----- */
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.8rem 3rem;
+      margin: 1.5rem 0 2rem;
+      padding: 1.2rem 0;
+      border-top: 2px solid var(--sand);
+      border-bottom: 2px solid var(--sand);
+    }
+    .social-links a {
+      font-weight: 500;
+      font-size: 1.05rem;
+      color: var(--green-dark);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .social-links a:hover {
+      color: var(--terracotta);
+    }
+
+    /* ----- footer (same as original) ----- */
+    .footer {
+      padding: 2.5rem 0 3rem;
+      border-top: 2px solid var(--sand);
+      margin-top: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+      color: #3d4f39;
+    }
+    .footer a { color: var(--green-moss); }
+
+    /* ----- responsive (matches contact page) ----- */
+    @media (max-width: 700px) {
+      .cookie-hero { flex-direction: column; }
+      .cookie-illustration { width: 100%; height: 140px; flex: auto; }
+      h1 { font-size: 2.4rem; }
+      .site-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+      .nav-links { flex-wrap: wrap; gap: 1rem; }
+      .preference-grid { grid-template-columns: 1fr; }
+      .preference-grid .full-width { grid-column: 1; }
+      .preference-grid button { width: 100%; justify-self: stretch; }
+      .preference-section { padding: 1.8rem; }
+      .cookie-table th, .cookie-table td { padding: 0.7rem 0.8rem; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <!-- header (exactly as original) -->
+  <header class="site-header">
+    <div class="brand">Corvella<span>Fernbrook</span> Orchard</div>
+    <div class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="terms.html">Terms Of Privacy</a></li>
+      <li><a href="privacy.html">Privacy Policy</a></li>
+      <li><a href="cookies.html">Cookies Policy</a></li>
+    </div>
+  </header>
+
+  <!-- COOKIE HERO (content-first) -->
+  <section class="cookie-hero">
+    <div class="cookie-hero-content">
+      <h1>Our cookie philosophy.<br /><small>— transparency & your choices</small></h1>
+      <p>We use cookies sparingly and thoughtfully — to remember your preferences, understand how our content performs, and keep the orchard experience simple. No surprises, no unnecessary tracking.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1.2rem;">
+        <span style="background: var(--cream); padding: 0.3rem 1.2rem; border-radius: 40px; font-size:0.9rem; border:1px solid #d2c5b2;">🍪 minimal cookies</span>
+        <span style="background: var(--cream); padding: 0.3rem 1.2rem; border-radius: 40px; font-size:0.9rem; border:1px solid #d2c5b2;">🔒 no third-party tracking</span>
+      </div>
+    </div>
+    <div class="cookie-illustration" aria-label="cookie illustration with garden elements"></div>
+  </section>
+
+  <!-- COOKIE POLICY CARDS (summary) -->
+  <div class="cookie-cards">
+    <div class="cookie-card">
+      <h3>🍪 Essential</h3>
+      <p class="detail">Always active</p>
+      <p>Necessary for the website to function — session cookies, load balancing, and form tokens. No personal data stored.</p>
+      <div class="meta">strictly necessary</div>
+    </div>
+    <div class="cookie-card">
+      <h3>📊 Analytics</h3>
+      <p class="detail">Anonymous</p>
+      <p>We use a simple, self-hosted analytics tool to count page views and popular content. No IP tracking, no cross-site.</p>
+      <div class="meta">privacy-first</div>
+    </div>
+    <div class="cookie-card">
+      <h3>🎨 Preferences</h3>
+      <p class="detail">Optional</p>
+      <p>Remember your theme, language, and font-size preferences. Stored locally for a better browsing experience.</p>
+      <div class="meta">user-controlled</div>
+    </div>
+  </div>
+
+  <!-- COOKIE PREFERENCE / SETTINGS (interactive) -->
+  <div class="preference-section">
+    <h2>Manage your cookie settings</h2>
+    <p style="max-width:700px;">You can adjust your preferences at any time. Essential cookies cannot be disabled as they are required for basic site functionality.</p>
+    <form class="preference-grid" action="#" method="post">
+      <div>
+        <label for="cookie-essential">Essential (always on)</label>
+        <select id="cookie-essential" disabled>
+          <option selected>Enabled</option>
+        </select>
+      </div>
+      <div>
+        <label for="cookie-analytics">Analytics cookies</label>
+        <select id="cookie-analytics" name="analytics">
+          <option value="on" selected>Enabled</option>
+          <option value="off">Disabled</option>
+        </select>
+      </div>
+      <div>
+        <label for="cookie-pref">Preference cookies</label>
+        <select id="cookie-pref" name="preferences">
+          <option value="on" selected>Enabled</option>
+          <option value="off">Disabled</option>
+        </select>
+      </div>
+      <div>
+        <label for="cookie-marketing">Marketing / social (not used)</label>
+        <select id="cookie-marketing" disabled>
+          <option>Disabled — we don’t use these</option>
+        </select>
+      </div>
+      <div class="full-width" style="display: flex; flex-wrap: wrap; gap: 1rem; align-items: center;">
+        <button type="submit">Save preferences</button>
+        <span style="font-size:0.9rem; color:#4d5f47;">🍃 Your choice is stored in a local cookie.</span>
+      </div>
+    </form>
+  </div>
+
+  <!-- DETAILED COOKIE TABLE (transparent list) -->
+  <h2>Cookies we use</h2>
+  <p>Below is a complete list of cookies set by our site. Each cookie is minimal and serves a clear purpose.</p>
+  <div class="cookie-table-wrap">
+    <table class="cookie-table">
+      <thead>
+        <tr><th>Name</th><th>Purpose</th><th>Duration</th><th>Type</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><code>cfb_session</code></td><td>Maintains session state for form submissions and navigation.</td><td>session</td><td>Essential</td></tr>
+        <tr><td><code>cfb_analytics</code></td><td>Counts page views and aggregates anonymised usage data.</td><td>30 days</td><td>Analytics</td></tr>
+        <tr><td><code>cfb_pref_theme</code></td><td>Stores your preferred colour theme (light/dark).</td><td>1 year</td><td>Preference</td></tr>
+        <tr><td><code>cfb_pref_font</code></td><td>Remembers your chosen font size for accessibility.</td><td>1 year</td><td>Preference</td></tr>
+        <tr><td><code>cfb_cookie_consent</code></td><td>Records your cookie consent status.</td><td>1 year</td><td>Essential</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SOCIAL & COMMUNITY (same as contact page) -->
+  <div class="social-links">
+    <a href="#">🌿 Instagram</a>
+    <a href="#">🐦 Twitter / X</a>
+    <a href="#">📺 YouTube</a>
+    <a href="#">📖 Substack</a>
+    <a href="#">🍅 GardenForum</a>
+  </div>
+
+  <!-- ADDITIONAL INFO : cookie policy FAQ -->
+  <h2 class="section-title">Cookie FAQ</h2>
+  <div style="margin-bottom:2rem;">
+    <div class="faq-item" style="border-bottom:1px solid #ddd0be; padding:1.4rem 0;"><strong>Do you sell my data?</strong><p>Never. We don’t share, sell, or trade any personal data or cookie information.</p></div>
+    <div class="faq-item" style="border-bottom:1px solid #ddd0be; padding:1.4rem 0;"><strong>Can I delete cookies?</strong><p>Yes — you can clear all cookies in your browser settings at any time. This will reset your preferences.</p></div>
+    <div class="faq-item" style="border-bottom:1px solid #ddd0be; padding:1.4rem 0;"><strong>Do you use third-party cookies?</strong><p>No. We serve all analytics and functionality ourselves, with no external tracking scripts.</p></div>
+  </div>
+
+  <!-- FOOTER (matching) -->
+  <footer class="footer">
+    <div>© 2026 Corvella Fernbrook Orchard · crafted with care</div>
+    <div>
+      <a href="#">About</a> · <a href="#">Contact</a> · <a href="#">Privacy</a> · <a href="#">RSS</a>
+    </div>
+  </footer>
+
+</div> <!-- container -->
+</body>
+</html>
